@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panificadora e Confeitaria Dois Irmãos · Balneário Piçarras</title>
+<meta name="description" content="Cafés, pães, salgados, doces, lanches e pratos no Centro de Balneário Piçarras (SC). Aberta todos os dias a partir das 6h. WhatsApp (47) 99240-8679.">
+<!-- Versão prévia: tirar a linha abaixo quando o cliente aprovar o site -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#9f3a28">
+<meta property="og:title" content="Panificadora e Confeitaria Dois Irmãos">
+<meta property="og:description" content="Amor e doçura na medida certa, no Centro de Balneário Piçarras.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://atosmilla.github.io/panificadora-dois-irmaos/img/mesa-cafe.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%239f3a28'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' font-weight='bold' text-anchor='middle' fill='%23f3d58f'%3EDI%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Kaushan+Script&family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+:root{
+  --terra:#9f3a28;     /* parede da fachada */
+  --terra-2:#842d1e;
+  --verde:#1f3b2c;     /* jardim vertical */
+  --verde-2:#2b4d3b;
+  --ouro:#f3d58f;      /* letreiro do salão */
+  --ouro-esc:#8a6320;
+  --pedra:#f3f0ea;     /* parede de pedra */
+  --pedra-2:#e5dfd4;
+  --azul:#1f9fb5;      /* xadrez da foto dos morangos */
+  --tinta:#251d18;
+  --suave:#62564d;
+  --display:"Young Serif",Georgia,serif;
+  --script:"Kaushan Script",cursive;
+  --body:"Figtree",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--pedra);color:var(--tinta);font:500 17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+img{height:auto}
+a{color:inherit}
+h1,h2,h3,p,figure,ul{margin:0}
+ul{padding:0;list-style:none}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(42px,5.4vw,74px);letter-spacing:-.02em}
+h2{font-size:clamp(32px,4.2vw,52px);letter-spacing:-.015em}
+h3{font-size:24px}
+section{scroll-margin-top:72px}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.bloco{padding:clamp(64px,8vw,112px) 0}
+.sub{margin-top:14px;max-width:54ch;color:var(--suave)}
+:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
+.pular{position:absolute;left:-999px;top:8px;background:#fff;color:var(--tinta);padding:10px 16px;z-index:99}
+.pular:focus{left:8px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 24px;border:2px solid var(--terra);border-radius:14px;background:var(--terra);color:#fff;font:700 16px/1.2 var(--body);text-decoration:none;cursor:pointer;transition:background .15s,color .15s,transform .15s}
+.btn:hover{background:var(--terra-2);border-color:var(--terra-2)}
+.btn:active{transform:translateY(2px)}
+.btn svg{width:20px;height:20px;flex:none}
+.btn.linha{background:transparent;color:var(--terra)}
+.btn.linha:hover{background:var(--terra);color:#fff}
+.btn.ouro{background:var(--ouro);border-color:var(--ouro);color:var(--tinta)}
+.btn.ouro:hover{background:#ffe6ad;border-color:#ffe6ad}
+.btn.vazado{background:transparent;border-color:rgba(255,255,255,.6);color:#fff}
+.btn.vazado:hover{background:#fff;border-color:#fff;color:var(--terra)}
+.acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+
+/* topo */
+header{position:sticky;top:0;z-index:40;background:var(--pedra);border-bottom:1px solid var(--pedra-2)}
+header .wrap{display:flex;align-items:center;gap:28px;min-height:70px}
+.marca{margin-right:auto;text-decoration:none;line-height:1.15}
+.marca b{display:block;font:400 27px/1 var(--script);color:var(--terra)}
+.marca span{font-size:12.5px;font-weight:600;color:var(--suave)}
+nav{display:flex;gap:26px}
+nav a{padding:8px 0;border-bottom:2px solid transparent;font-size:15.5px;font-weight:600;text-decoration:none}
+nav a:hover{border-color:var(--terra)}
+header .btn{min-height:44px;padding:8px 18px;font-size:15px}
+
+/* capa */
+.capa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);padding-left:max(20px,calc((100% - 1180px)/2));background:var(--terra);color:#fff}
+.capa .texto{align-self:center;padding:clamp(48px,6vw,96px) clamp(28px,4.5vw,72px) clamp(48px,6vw,96px) 0}
+.capa h1 span{display:block;margin-top:.12em;font:400 1.02em/1.15 var(--script);letter-spacing:0;color:var(--ouro)}
+.capa .lead{margin-top:24px;max-width:40ch;font-size:19px;color:#fde9e2}
+.capa figure{min-height:min(660px,78vh)}
+.capa img{width:100%;height:100%;object-fit:cover;object-position:88% 50%}
+.estado{display:flex;align-items:center;gap:10px;margin-top:28px;font-size:15.5px;font-weight:600}
+.estado i{width:11px;height:11px;border-radius:50%;background:#e2b3a6}
+.estado.aberto i{background:#8fe3a5;box-shadow:0 0 0 4px rgba(143,227,165,.25)}
+
+/* o dia */
+.dia{display:grid;grid-template-columns:repeat(4,1fr);margin-top:48px;border-top:3px solid var(--terra)}
+.dia li{position:relative;padding:34px 26px 8px 0}
+.dia li+li{padding-left:26px;border-left:1px solid var(--pedra-2)}
+.dia li::before{content:"";position:absolute;top:-11px;left:0;width:19px;height:19px;border:3px solid var(--terra);border-radius:50%;background:var(--pedra)}
+.dia li+li::before{left:26px}
+.dia li.agora::before{background:var(--terra);box-shadow:0 0 0 6px rgba(159,58,40,.16)}
+.dia p{margin-top:10px;color:var(--suave)}
+.dia small{display:block;min-height:22px;margin-bottom:6px;font-size:14px;font-weight:700;color:var(--terra)}
+
+/* cafés */
+.cafes{padding-bottom:clamp(64px,8vw,112px)}
+.cafes .wrap{display:grid;grid-template-columns:1fr .92fr .92fr;gap:clamp(20px,3vw,44px);align-items:center}
+.cafes img{width:100%;height:clamp(340px,42vw,540px);object-fit:cover;border-radius:20px}
+.cafes .desce{margin-top:56px}
+.cafes ul{margin-top:26px}
+.cafes li{padding:13px 0;border-top:1px solid #d5ccbe}
+.cafes li b{display:block}
+.cafes li span{font-size:15.5px;color:var(--suave)}
+
+/* cardápio */
+.cardapio{background:var(--verde);color:#f5f2ea}
+.cardapio .sub{color:#c8d5cb}
+.cardapio :focus-visible{outline-color:var(--ouro)}
+.abas{display:flex;flex-wrap:wrap;gap:8px;margin-top:36px}
+.abas button{min-height:46px;padding:8px 20px;border:1.5px solid rgba(243,213,143,.45);border-radius:14px;background:none;color:inherit;font:700 16px var(--body);cursor:pointer;transition:background .15s,color .15s}
+.abas button:hover{background:var(--verde-2)}
+.abas button[aria-selected=true]{background:var(--ouro);border-color:var(--ouro);color:var(--tinta)}
+.painel{margin-top:30px}
+.painel ul{display:grid;grid-template-columns:repeat(3,1fr);column-gap:44px}
+.painel li{padding:15px 0;border-top:1px solid rgba(245,242,234,.18);font:400 20px/1.35 var(--display)}
+.painel li span{display:block;margin-top:3px;font:500 15px/1.45 var(--body);color:#c8d5cb}
+
+/* encomendas: xadrez da toalha */
+.festa{
+  background-color:#fff;
+  background-image:linear-gradient(90deg,rgba(31,159,181,.42) 50%,transparent 50%),linear-gradient(rgba(31,159,181,.42) 50%,transparent 50%);
+  background-size:72px 72px}
+.mesa{display:grid;grid-template-columns:1fr 1fr;overflow:hidden;border-radius:24px;background:#fff;box-shadow:0 24px 60px rgba(12,74,86,.28)}
+.mesa img{width:100%;height:100%;min-height:380px;object-fit:cover}
+form{padding:clamp(26px,4vw,52px)}
+form h2{font-size:clamp(30px,3.4vw,42px)}
+fieldset{margin:26px 0 20px;padding:0;border:0;min-width:0}
+legend,.rotulo{display:block;margin-bottom:10px;padding:0;font-size:15.5px;font-weight:700}
+.opcoes{display:flex;flex-wrap:wrap;gap:8px}
+.opcoes label{position:relative;cursor:pointer}
+.opcoes input{position:absolute;inset:0;opacity:0}
+.opcoes span{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1.5px solid #cfc5b7;border-radius:12px;font-size:15.5px;font-weight:600}
+.opcoes input:checked+span{background:var(--terra);border-color:var(--terra);color:#fff}
+.opcoes input:focus-visible+span{outline:3px solid var(--azul);outline-offset:2px}
+input[type=date],textarea{display:block;width:100%;min-height:50px;margin-bottom:18px;padding:12px 14px;border:1.5px solid #cfc5b7;border-radius:12px;background:#fff;color:var(--tinta);font:500 16px var(--body)}
+textarea{min-height:88px;resize:vertical}
+form .btn{width:100%}
+.miudo{margin-top:12px;font-size:14.5px;color:var(--suave)}
+
+/* salão */
+.salao .wrap{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(32px,6vw,88px);align-items:center}
+.salao img{width:100%;height:clamp(420px,52vw,660px);object-fit:cover;border-radius:20px}
+.nota{display:flex;align-items:center;gap:20px;margin-top:36px;padding-top:28px;border-top:1px solid #d5ccbe}
+.nota strong{font:400 62px/1 var(--display);color:var(--terra)}
+.estrelas{font-size:20px;letter-spacing:2px;color:transparent;background:linear-gradient(90deg,#c98a1b 88%,#d9cfc0 88%);-webkit-background-clip:text;background-clip:text}
+.acesso{margin-top:26px;padding-left:18px;border-left:4px solid var(--verde);color:var(--suave)}
+
+/* onde */
+.onde{background:var(--pedra-2)}
+.fachada img{width:100%;aspect-ratio:835/450;object-fit:cover;border-radius:20px}
+.visita{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;margin-top:40px}
+.mapa{position:relative;min-height:300px;overflow:hidden;border-radius:20px;background:#d5ccbe}
+.mapa iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.dados{display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px;margin-top:34px}
+.dados h3{margin-bottom:6px;font-size:21px}
+address{font-style:normal}
+.dados p,address{color:#4f443b}
+
+footer{padding:52px 0 44px;background:var(--terra);color:#fde9e2;font-size:15.5px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px}
+footer b{display:block;margin-bottom:8px;font:400 42px/1 var(--script);color:var(--ouro)}
+footer .previa{max-width:42ch;font-size:14px}
+.barra{display:none}
+
+@media (max-width:960px){
+  nav,header .btn{display:none}
+  .capa{grid-template-columns:1fr;padding-left:0}
+  .capa .texto{padding:48px 20px}
+  .capa figure{min-height:0;order:-1}
+  .capa img{aspect-ratio:1400/900;object-position:50% 50%}
+  .dia{grid-template-columns:1fr 1fr;row-gap:20px;border-top:0}
+  .dia li,.dia li+li{padding:26px 20px 0 0;border-left:0;border-top:3px solid var(--terra)}
+  .dia li::before,.dia li+li::before{left:0}
+  .cafes .wrap{grid-template-columns:1fr 1fr}
+  .cafes .wrap>div{grid-column:span 2}
+  .painel ul{grid-template-columns:1fr 1fr}
+  .mesa,.salao .wrap,.visita{grid-template-columns:1fr}
+  .mesa img{height:380px}
+  .dados{grid-template-columns:1fr 1fr}
+  .barra{display:grid;grid-template-columns:1.5fr 1fr;gap:8px;position:fixed;inset:auto 0 0;z-index:50;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--pedra);border-top:1px solid #d5ccbe}
+  .barra .btn{min-height:48px;padding:8px 10px}
+  body{padding-bottom:76px}
+}
+@media (max-width:560px){
+  .acoes .btn{flex:1 1 100%}
+  .dia{grid-template-columns:1fr;row-gap:30px}
+  .dia small:empty{display:none}
+  .cafes .wrap{gap:14px}
+  .cafes img{height:260px;border-radius:14px}
+  .cafes .desce{margin-top:28px}
+  .painel ul,.dados{grid-template-columns:1fr}
+  .mesa img{height:300px;min-height:0}
+  .abas button{padding:8px 15px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="zap" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.35A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.25-.12-1.45-.72-1.680-.8-.22-.08-.39-.12-.55.12-.16.25-.63.8-.78.970-.14.16-.29.18-.53.06a6.700 6.700 0 0 1-3.350-2.930c-.25-.43.25-.4.72-1.340.08-.16.04-.31-.02-.43-.06-.12-.55-1.340-.76-1.830-.2-.48-.4-.42-.55-.42h-.47a.9.9 0 0 0-.66.31c-.22.25-.86.84-.86 2.050s.88 2.380 1 2.550c.12.16 1.740 2.650 4.210 3.720.59.25 1.050.4 1.400.52.59.19 1.130.16 1.550.1.47-.07 1.450-.6 1.660-1.170.2-.58.2-1.070.14-1.170-.06-.1-.22-.16-.47-.29z"/></symbol>
+  <symbol id="rota" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.700-7-11a7 7 0 0 1 14 0c0 5.300-7 11-7 11z"/><circle cx="12" cy="10" r="2.500"/></symbol>
+</svg>
+
+<header>
+  <div class="wrap">
+    <a class="marca" href="#conteudo"><b>Dois Irmãos</b><span>Panificadora e Confeitaria</span></a>
+    <nav aria-label="Seções">
+      <a href="#cardapio">Cardápio</a>
+      <a href="#encomendas">Encomendas</a>
+      <a href="#salao">O salão</a>
+      <a href="#onde">Onde estamos</a>
+    </nav>
+    <a class="btn" href="https://wa.me/5547992408679?text=Oi!%20Vim%20pelo%20site." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#zap"/></svg>WhatsApp</a>
+  </div>
+</header>
+
+<main id="conteudo">
+
+<section class="capa">
+  <div class="texto">
+    <h1>Amor e doçura <span>na medida certa</span></h1>
+    <p class="lead">Café caprichado, salgados, doces e comida no prato. Tudo no mesmo endereço, no Centro de Balneário Piçarras.</p>
+    <p class="estado" id="estado"><i aria-hidden="true"></i><span>Aberta todos os dias, das 6h às 20h30</span></p>
+    <div class="acoes">
+      <a class="btn ouro" href="#cardapio">Ver o cardápio</a>
+      <a class="btn vazado" href="https://www.google.com/maps/dir/?api=1&amp;destination=-26.7585604,-48.6772777" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#rota"/></svg>Como chegar</a>
+    </div>
+  </div>
+  <figure><img src="img/mesa-cafe.jpg" width="1400" height="820" fetchpriority="high" alt="Mesa com pão de queijo, doce trançado com açúcar e um cappuccino desenhado"></figure>
+</section>
+
+<section class="bloco">
+  <div class="wrap">
+    <h2>Qualquer hora é hora de passar aqui</h2>
+    <p class="sub">Umas ideias do cardápio para cada parte do dia.</p>
+    <ul class="dia">
+      <li data-de="0" data-ate="11"><small></small><h3>De manhã</h3><p>Pão na chapa, omelete, tapioca e um expresso para acordar.</p></li>
+      <li data-de="11" data-ate="14"><small></small><h3>No almoço</h3><p>Pratos executivos, strogonoff, parmegiana e carne de panela.</p></li>
+      <li data-de="14" data-ate="18"><small></small><h3>À tarde</h3><p>Uma fatia de torta, um docinho do balcão e um café especial.</p></li>
+      <li data-de="18" data-ate="24"><small></small><h3>No fim do dia</h3><p>Pastel frito na hora, lanches e carnes na tábua para dividir.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="cafes">
+  <div class="wrap">
+    <div>
+      <h2>Café que já chega com recado</h2>
+      <ul>
+        <li><b>Café Mocca</b><span>Ganache, leite vaporizado, café expresso e chantilly</span></li>
+        <li><b>Café Nutella</b><span>Nutella, leite vaporizado, café expresso e chantilly</span></li>
+        <li><b>Cappuccino italiano</b><span>Café expresso, leite vaporizado, cacau ou canela</span></li>
+        <li><b>Chocolate especial</b><span>Chocolate quente com duas bolas de sorvete</span></li>
+      </ul>
+    </div>
+    <img src="img/cappuccino.jpg" width="1050" height="1400" loading="lazy" alt="Cappuccino visto de cima, com uma mensagem e um coração desenhados na espuma">
+    <img class="desce" src="img/torta-salgada.jpg" width="930" height="1340" loading="lazy" alt="Café em camadas com chantilly na taça e uma fatia de torta gratinada">
+  </div>
+</section>
+
+<section class="bloco cardapio" id="cardapio">
+  <div class="wrap">
+    <h2>O que tem no cardápio</h2>
+    <p class="sub">Uma seleção da casa. Os preços e todas as opções ficam no cardápio completo.</p>
+    <div class="abas" role="tablist" aria-label="Partes do cardápio">
+      <button role="tab" id="a1" aria-controls="p1" aria-selected="true">Doces</button>
+      <button role="tab" id="a2" aria-controls="p2" aria-selected="false" tabindex="-1">Salgados</button>
+      <button role="tab" id="a3" aria-controls="p3" aria-selected="false" tabindex="-1">Lanches</button>
+      <button role="tab" id="a4" aria-controls="p4" aria-selected="false" tabindex="-1">Pratos</button>
+      <button role="tab" id="a5" aria-controls="p5" aria-selected="false" tabindex="-1">Bebidas</button>
+    </div>
+    <div class="painel" role="tabpanel" id="p1" aria-labelledby="a1" tabindex="0"><ul>
+      <li>Bolo Matilda<span>Chocolate, brigadeiro caseiro e ganache</span></li>
+      <li>Morango com 4 leites<span>Bolo confeitado, por fatia</span></li>
+      <li>Marta Rocha<span>Bolo confeitado, por fatia</span></li>
+      <li>Torta alemã<span>Por fatia</span></li>
+      <li>Banoffee<span>Por fatia</span></li>
+      <li>Pastel de Belém<span>Por unidade</span></li>
+      <li>Sonho<span>Do balcão</span></li>
+      <li>Carolina de pistache<span>Do balcão</span></li>
+      <li>Quindim<span>Do balcão</span></li>
+    </ul></div>
+    <div class="painel" role="tabpanel" id="p2" aria-labelledby="a2" tabindex="0" hidden><ul>
+      <li>Pão de queijo<span>Simples ou recheado</span></li>
+      <li>Coxinha de camarão<span>Com queijo e requeijão</span></li>
+      <li>Coxinha de carne de panela<span>Com requeijão</span></li>
+      <li>Panhoca<span>Pão de batata com frango e catupiry</span></li>
+      <li>Pastel frito na hora<span>Carne, frango, pizza, queijo ou camarão</span></li>
+      <li>Hamburgão de costela<span>Do balcão</span></li>
+    </ul></div>
+    <div class="painel" role="tabpanel" id="p3" aria-labelledby="a3" tabindex="0" hidden><ul>
+      <li>Pão da Casa<span>Bolinho de carne, queijo, ovo, maionese caseira, tomate e alface</span></li>
+      <li>Pão com Bolinho Supreme<span>Baguete, 2 bolinhos de carne, bacon, queijo, alface e maionese defumada</span></li>
+      <li>Pão com linguiça Blumenau<span>Um clássico catarinense</span></li>
+      <li>Misto quente<span>Simples ou duplo</span></li>
+      <li>Tapiocas e crepiocas<span>Salgadas e doces</span></li>
+      <li>Omelete especial<span>3 ovos, presunto, queijo, tomate e temperos</span></li>
+    </ul></div>
+    <div class="painel" role="tabpanel" id="p4" aria-labelledby="a4" tabindex="0" hidden><ul>
+      <li>Filé de frango grelhado<span>Arroz, feijão, salada e batata frita</span></li>
+      <li>Strogonoff<span>De frango, carne ou palmito</span></li>
+      <li>Parmegiana<span>De carne ou frango</span></li>
+      <li>Salmão<span>Grelhado ou frito, com arroz, salada e batata</span></li>
+      <li>Carnes na tábua<span>Para 3 ou 4 pessoas</span></li>
+      <li>Executivo kids<span>Com batata smile</span></li>
+    </ul></div>
+    <div class="painel" role="tabpanel" id="p5" aria-labelledby="a5" tabindex="0" hidden><ul>
+      <li>Sucos naturais<span>Laranja, limão ou morango</span></li>
+      <li>Sucos especiais<span>Detox, açaí com laranja e outras misturas</span></li>
+      <li>Vitaminas<span>Banana, mamão ou banana com morango</span></li>
+      <li>Frapê gelado<span>Na taça</span></li>
+      <li>Soda italiana<span>Melancia, tangerina, maçã verde, morango ou limão siciliano</span></li>
+      <li>Chás<span>Pergunte os sabores</span></li>
+    </ul></div>
+    <div class="acoes"><a class="btn ouro" href="https://drive.google.com/file/d/1J2w8dZop5PtHFPScCsZ9VCI-_fXk8zGC/view" target="_blank" rel="noopener">Abrir o cardápio completo</a></div>
+  </div>
+</section>
+
+<section class="bloco festa" id="encomendas">
+  <div class="wrap">
+    <div class="mesa">
+      <img src="img/morango.jpg" width="1400" height="1400" loading="lazy" alt="Morango coberto com chocolate e riscos de chocolate branco, em forminha azul">
+      <form id="form">
+        <h2>Vai ter festa? Fale com a gente</h2>
+        <p class="sub">Marque o que você procura. A mensagem já vai pronta para o WhatsApp da padaria.</p>
+        <fieldset>
+          <legend>O que você procura?</legend>
+          <div class="opcoes">
+            <label><input type="checkbox" name="item" value="Bolo"><span>Bolo</span></label>
+            <label><input type="checkbox" name="item" value="Torta"><span>Torta</span></label>
+            <label><input type="checkbox" name="item" value="Docinhos"><span>Docinhos</span></label>
+            <label><input type="checkbox" name="item" value="Salgados"><span>Salgados</span></label>
+            <label><input type="checkbox" name="item" value="Cesta de presente"><span>Cesta de presente</span></label>
+          </div>
+        </fieldset>
+        <label><span class="rotulo">Para que dia?</span><input type="date" id="data"></label>
+        <label><span class="rotulo">Sabor, quantidade ou recheio</span><textarea id="obs" placeholder="Ex.: bolo de morango para 20 pessoas"></textarea></label>
+        <a class="btn" id="enviar" href="https://wa.me/5547992408679" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#zap"/></svg>Enviar pelo WhatsApp</a>
+        <p class="miudo">A equipe confirma se tem disponível, o valor e a retirada.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="bloco salao" id="salao">
+  <div class="wrap">
+    <img src="img/salao.jpg" width="1050" height="1400" loading="lazy" alt="Salão com mesas de madeira, jardim vertical e o nome Dois Irmãos em dourado na parede">
+    <div>
+      <h2>Puxe uma cadeira e fique à vontade</h2>
+      <p class="sub">Mesas de madeira, jardim na parede e o nome da casa em dourado. Um bom lugar para o café em família ou para encontrar os amigos.</p>
+      <p class="acesso">Entrada, mesas, banheiro e estacionamento acessíveis para cadeira de rodas.</p>
+      <div class="nota">
+        <strong>4,4</strong>
+        <span><span class="estrelas" aria-hidden="true">★★★★★</span><br>2.285 avaliações no Google</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bloco onde" id="onde">
+  <div class="wrap">
+    <h2>No Centro de Piçarras, pertinho da praia</h2>
+    <div class="visita">
+      <figure class="fachada"><img src="img/fachada.jpg" width="835" height="450" loading="lazy" alt="Fachada terracota da Panificadora e Confeitaria Dois Irmãos em dia de céu azul"></figure>
+      <div class="mapa"><iframe title="Mapa com a localização da Dois Irmãos" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=-26.7585604,-48.6772777&amp;z=16&amp;hl=pt-BR&amp;output=embed"></iframe></div>
+    </div>
+    <div class="dados">
+      <div><h3>Endereço</h3><address>Av. Getúlio Vargas, 96, Centro<br>Balneário Piçarras, SC, 88380-000</address></div>
+      <div><h3>Horário</h3><p>Todos os dias<br>das 6h às 20h30</p></div>
+      <div><h3>Contato</h3><p><a href="tel:+5547992408679">(47) 99240-8679</a><br><a href="https://www.instagram.com/panificadoradoisirmaos20/" target="_blank" rel="noopener">Instagram da padaria</a></p></div>
+    </div>
+    <div class="acoes">
+      <a class="btn" href="https://wa.me/5547992408679?text=Oi!%20Vim%20pelo%20site." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#zap"/></svg>Chamar no WhatsApp</a>
+      <a class="btn linha" href="https://www.google.com/maps/dir/?api=1&amp;destination=-26.7585604,-48.6772777" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#rota"/></svg>Como chegar</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>Dois Irmãos</b>Panificadora e Confeitaria, Balneário Piçarras, SC</div>
+    <p class="previa">Versão prévia, criada por <a href="https://atosmilla.github.io/">Atos Milla</a>. Ainda não é o site oficial da empresa. Fotos: Google Maps.</p>
+  </div>
+</footer>
+
+<div class="barra">
+  <a class="btn" href="https://wa.me/5547992408679?text=Oi!%20Vim%20pelo%20site." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#zap"/></svg>WhatsApp</a>
+  <a class="btn linha" href="https://www.google.com/maps/dir/?api=1&amp;destination=-26.7585604,-48.6772777" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#rota"/></svg>Rotas</a>
+</div>
+
+<script>
+// Horário (em minutos). O Instagram diz 20h30 e o Google diz 21h: confirmar com a padaria.
+const ABRE = 6 * 60, FECHA = 20 * 60 + 30;
+
+// Aberta ou fechada, pelo horário de Brasília
+(() => {
+  const agora = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Sao_Paulo' }));
+  const min = agora.getHours() * 60 + agora.getMinutes();
+  const aberta = min >= ABRE && min < FECHA;
+  const el = document.getElementById('estado');
+  el.classList.toggle('aberto', aberta);
+  el.querySelector('span').textContent = aberta
+    ? 'Aberta agora, até as 20h30'
+    : 'Fechada agora, abre ' + (min < ABRE ? 'hoje' : 'amanhã') + ' às 6h';
+  if (aberta) document.querySelectorAll('.dia li').forEach(li => {
+    const h = agora.getHours();
+    if (h >= +li.dataset.de && h < +li.dataset.ate) {
+      li.classList.add('agora');
+      li.querySelector('small').textContent = 'Combina com agora';
+    }
+  });
+})();
+
+// Abas do cardápio (clique e setas do teclado)
+(() => {
+  const abas = [...document.querySelectorAll('[role=tab]')];
+  const abrir = aba => abas.forEach(a => {
+    const ativa = a === aba;
+    a.setAttribute('aria-selected', ativa);
+    a.tabIndex = ativa ? 0 : -1;
+    document.getElementById(a.getAttribute('aria-controls')).hidden = !ativa;
+  });
+  abas.forEach((aba, i) => {
+    aba.addEventListener('click', () => abrir(aba));
+    aba.addEventListener('keydown', e => {
+      const passo = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (!passo) return;
+      e.preventDefault();
+      const nova = abas[(i + passo + abas.length) % abas.length];
+      abrir(nova);
+      nova.focus();
+    });
+  });
+})();
+
+// Encomenda: monta a mensagem do WhatsApp
+(() => {
+  const form = document.getElementById('form');
+  const enviar = document.getElementById('enviar');
+  const data = document.getElementById('data');
+  const hoje = new Date();
+  data.min = new Date(hoje - hoje.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  const atualizar = () => {
+    const itens = [...form.querySelectorAll('input[name=item]:checked')].map(i => i.value);
+    const obs = document.getElementById('obs').value.trim();
+    const linhas = ['Oi! Vim pelo site e quero saber sobre encomendas.'];
+    if (itens.length) linhas.push('Procuro: ' + itens.join(', '));
+    if (data.value) linhas.push('Para o dia: ' + data.value.split('-').reverse().join('/'));
+    if (obs) linhas.push('Detalhes: ' + obs);
+    enviar.href = 'https://wa.me/5547992408679?text=' + encodeURIComponent(linhas.join('\n'));
+  };
+  form.addEventListener('input', atualizar);
+  form.addEventListener('submit', e => e.preventDefault());
+  atualizar();
+})();
+</script>
+</body>
+</html>
