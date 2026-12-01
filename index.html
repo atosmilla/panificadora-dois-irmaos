@@ -115,10 +115,17 @@ header .btn{min-height:44px;padding:8px 18px;font-size:15px}
 .abas button{min-height:46px;padding:8px 20px;border:1.5px solid rgba(243,213,143,.45);border-radius:14px;background:none;color:inherit;font:700 16px var(--body);cursor:pointer;transition:background .15s,color .15s}
 .abas button:hover{background:var(--verde-2)}
 .abas button[aria-selected=true]{background:var(--ouro);border-color:var(--ouro);color:var(--tinta)}
-.painel{margin-top:30px}
-.painel ul{display:grid;grid-template-columns:repeat(3,1fr);column-gap:44px}
-.painel li{padding:15px 0;border-top:1px solid rgba(245,242,234,.18);font:400 20px/1.35 var(--display)}
-.painel li span{display:block;margin-top:3px;font:500 15px/1.45 var(--body);color:#c8d5cb}
+.painel{margin-top:26px}
+.aviso,.taxa{font-size:15px;color:#c8d5cb}
+.taxa{margin-top:30px}
+.grupos{columns:2;column-gap:64px}
+.grupo{padding-top:34px;break-inside:avoid}
+.grupo h3{margin-bottom:10px;color:var(--ouro);break-after:avoid}
+.grupo li{display:flex;justify-content:space-between;gap:20px;padding:11px 0;border-top:1px solid rgba(245,242,234,.18);break-inside:avoid}
+.grupo b{display:block;font-weight:600}
+.grupo span{display:block;margin-top:2px;font-size:15px;line-height:1.45;color:#c8d5cb}
+.grupo strong{flex:none;font-weight:700;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.grupo small{font-size:13px;font-weight:500;color:#c8d5cb}
 
 /* encomendas: xadrez da toalha */
 .festa{
@@ -178,7 +185,7 @@ footer .previa{max-width:42ch;font-size:14px}
   .dia li::before,.dia li+li::before{left:0}
   .cafes .wrap{grid-template-columns:1fr 1fr}
   .cafes .wrap>div{grid-column:span 2}
-  .painel ul{grid-template-columns:1fr 1fr}
+  .grupos{columns:1}
   .mesa,.salao .wrap,.visita{grid-template-columns:1fr}
   .mesa img{height:380px}
   .dados{grid-template-columns:1fr 1fr}
@@ -193,7 +200,7 @@ footer .previa{max-width:42ch;font-size:14px}
   .cafes .wrap{gap:14px}
   .cafes img{height:260px;border-radius:14px}
   .cafes .desce{margin-top:28px}
-  .painel ul,.dados{grid-template-columns:1fr}
+  .dados{grid-template-columns:1fr}
   .mesa img{height:300px;min-height:0}
   .abas button{padding:8px 15px}
 }
@@ -270,59 +277,434 @@ footer .previa{max-width:42ch;font-size:14px}
 
 <section class="bloco cardapio" id="cardapio">
   <div class="wrap">
-    <h2>O que tem no cardápio</h2>
-    <p class="sub">Uma seleção da casa. Os preços e todas as opções ficam no cardápio completo.</p>
+    <h2>Cardápio completo</h2>
+    <p class="sub">Escolha uma parte para ver as opções e os preços.</p>
     <div class="abas" role="tablist" aria-label="Partes do cardápio">
-      <button role="tab" id="a1" aria-controls="p1" aria-selected="true">Doces</button>
-      <button role="tab" id="a2" aria-controls="p2" aria-selected="false" tabindex="-1">Salgados</button>
-      <button role="tab" id="a3" aria-controls="p3" aria-selected="false" tabindex="-1">Lanches</button>
-      <button role="tab" id="a4" aria-controls="p4" aria-selected="false" tabindex="-1">Pratos</button>
-      <button role="tab" id="a5" aria-controls="p5" aria-selected="false" tabindex="-1">Bebidas</button>
+      <button role="tab" id="a1" aria-controls="p1" aria-selected="true">Cafés</button>
+      <button role="tab" id="a2" aria-controls="p2" aria-selected="false" tabindex="-1">Doces</button>
+      <button role="tab" id="a3" aria-controls="p3" aria-selected="false" tabindex="-1">Salgados</button>
+      <button role="tab" id="a4" aria-controls="p4" aria-selected="false" tabindex="-1">Lanches</button>
+      <button role="tab" id="a5" aria-controls="p5" aria-selected="false" tabindex="-1">Burguers</button>
+      <button role="tab" id="a6" aria-controls="p6" aria-selected="false" tabindex="-1">Pizzas</button>
+      <button role="tab" id="a7" aria-controls="p7" aria-selected="false" tabindex="-1">Pratos</button>
+      <button role="tab" id="a8" aria-controls="p8" aria-selected="false" tabindex="-1">Indicações</button>
+      <button role="tab" id="a9" aria-controls="p9" aria-selected="false" tabindex="-1">Porções e massas</button>
+      <button role="tab" id="a10" aria-controls="p10" aria-selected="false" tabindex="-1">Sucos e drinks</button>
+      <button role="tab" id="a11" aria-controls="p11" aria-selected="false" tabindex="-1">Refris e cervejas</button>
     </div>
-    <div class="painel" role="tabpanel" id="p1" aria-labelledby="a1" tabindex="0"><ul>
-      <li>Bolo Matilda<span>Chocolate, brigadeiro caseiro e ganache</span></li>
-      <li>Morango com 4 leites<span>Bolo confeitado, por fatia</span></li>
-      <li>Marta Rocha<span>Bolo confeitado, por fatia</span></li>
-      <li>Torta alemã<span>Por fatia</span></li>
-      <li>Banoffee<span>Por fatia</span></li>
-      <li>Pastel de Belém<span>Por unidade</span></li>
-      <li>Sonho<span>Do balcão</span></li>
-      <li>Carolina de pistache<span>Do balcão</span></li>
-      <li>Quindim<span>Do balcão</span></li>
-    </ul></div>
-    <div class="painel" role="tabpanel" id="p2" aria-labelledby="a2" tabindex="0" hidden><ul>
-      <li>Pão de queijo<span>Simples ou recheado</span></li>
-      <li>Coxinha de camarão<span>Com queijo e requeijão</span></li>
-      <li>Coxinha de carne de panela<span>Com requeijão</span></li>
-      <li>Panhoca<span>Pão de batata com frango e catupiry</span></li>
-      <li>Pastel frito na hora<span>Carne, frango, pizza, queijo ou camarão</span></li>
-      <li>Hamburgão de costela<span>Do balcão</span></li>
-    </ul></div>
-    <div class="painel" role="tabpanel" id="p3" aria-labelledby="a3" tabindex="0" hidden><ul>
-      <li>Pão da Casa<span>Bolinho de carne, queijo, ovo, maionese caseira, tomate e alface</span></li>
-      <li>Pão com Bolinho Supreme<span>Baguete, 2 bolinhos de carne, bacon, queijo, alface e maionese defumada</span></li>
-      <li>Pão com linguiça Blumenau<span>Um clássico catarinense</span></li>
-      <li>Misto quente<span>Simples ou duplo</span></li>
-      <li>Tapiocas e crepiocas<span>Salgadas e doces</span></li>
-      <li>Omelete especial<span>3 ovos, presunto, queijo, tomate e temperos</span></li>
-    </ul></div>
-    <div class="painel" role="tabpanel" id="p4" aria-labelledby="a4" tabindex="0" hidden><ul>
-      <li>Filé de frango grelhado<span>Arroz, feijão, salada e batata frita</span></li>
-      <li>Strogonoff<span>De frango, carne ou palmito</span></li>
-      <li>Parmegiana<span>De carne ou frango</span></li>
-      <li>Salmão<span>Grelhado ou frito, com arroz, salada e batata</span></li>
-      <li>Carnes na tábua<span>Para 3 ou 4 pessoas</span></li>
-      <li>Executivo kids<span>Com batata smile</span></li>
-    </ul></div>
-    <div class="painel" role="tabpanel" id="p5" aria-labelledby="a5" tabindex="0" hidden><ul>
-      <li>Sucos naturais<span>Laranja, limão ou morango</span></li>
-      <li>Sucos especiais<span>Detox, açaí com laranja e outras misturas</span></li>
-      <li>Vitaminas<span>Banana, mamão ou banana com morango</span></li>
-      <li>Frapê gelado<span>Na taça</span></li>
-      <li>Soda italiana<span>Melancia, tangerina, maçã verde, morango ou limão siciliano</span></li>
-      <li>Chás<span>Pergunte os sabores</span></li>
-    </ul></div>
-    <div class="acoes"><a class="btn ouro" href="https://drive.google.com/file/d/1J2w8dZop5PtHFPScCsZ9VCI-_fXk8zGC/view" target="_blank" rel="noopener">Abrir o cardápio completo</a></div>
+    <div class="painel" role="tabpanel" id="p1" aria-labelledby="a1" tabindex="0">
+      <p class="aviso">Tempo de espera: 5 a 40 min.</p>
+      <div class="grupos">
+      <section class="grupo"><h3>Expressos</h3><ul>
+        <li><div><b>Curto, com ou sem leite</b></div><strong>R$ 6,00</strong></li>
+        <li><div><b>Médio, com ou sem leite</b></div><strong>R$ 9,00</strong></li>
+        <li><div><b>Grande, com ou sem leite</b></div><strong>R$ 10,00</strong></li>
+      </ul></section>
+      <section class="grupo"><h3>Tradicionais</h3><ul>
+        <li><div><b>Curto, com ou sem leite</b></div><strong>R$ 4,50</strong></li>
+        <li><div><b>Médio, com ou sem leite</b></div><strong>R$ 7,00</strong></li>
+        <li><div><b>Grande, com ou sem leite</b></div><strong>R$ 8,00</strong></li>
+      </ul></section>
+      <section class="grupo"><h3>Chás</h3><ul>
+        <li><div><b>Xícara de chá</b><span>Consulte os sabores com o garçom</span></div><strong>R$ 6,00</strong></li>
+      </ul></section>
+      <section class="grupo"><h3>Chocolate</h3><ul>
+        <li><div><b>Nescau quente 240ml</b></div><strong>R$ 9,00</strong></li>
+        <li><div><b>Chocolate quente 240ml</b></div><strong>R$ 18,00</strong></li>
+        <li><div><b>Chocolate especial 240ml</b><span>2 bolas de sorvete com chocolate quente</span></div><strong>R$ 22,99</strong></li>
+      </ul></section>
+      <section class="grupo"><h3>Especiais</h3><ul>
+        <li><div><b>Café Lupã 240ml</b><span>Paçoca, ganache de chocolate, leite vaporizado, café expresso e chantilly</span></div><strong>R$ 19,99</strong></li>
+        <li><div><b>Café Nutella 240ml</b><span>Nutella, leite vaporizado, café expresso e chantilly</span></div><strong>R$ 21,99</strong></li>
+        <li><div><b>Café Mocca 240ml</b><span>Ganache, leite vaporizado, café expresso e chantilly</span></div><strong>R$ 19,99</strong></li>
+        <li><div><b>Cappuccino italiano (xícara)</b><span>Café expresso, leite vaporizado, cacau ou canela</span></div><strong>R$ 12,00</strong></li>
+        <li><div><b>Cappuccino tradicional 240ml</b></div><strong>R$ 18,00</strong></li>
+      </ul></section>
+      <section class="grupo"><h3>Adicionais</h3><ul>
+        <li><div><b>Chantilly</b></div><strong>R$ 5,00</strong></li>
+      </ul></section>
+      </div>
+    </div>
+    <div class="painel" role="tabpanel" id="p2" aria-labelledby="a2" tabindex="0" hidden>
+      <p class="aviso">Tempo de espera: 5 a 40 min.</p>
+      <div class="grupos">
+      <section class="grupo"><h3>Bolos confeitados (por fatia)</h3><ul>
+        <li><div><b>Morango com 4 leites/suspiro</b></div><strong>R$ 26,50</strong></li>
+        <li><div><b>Morango com brigadeiro</b></div><strong>R$ 26,50</strong></li>
+        <li><div><b>Ferrero</b></div><strong>R$ 28,50</strong></li>
+        <li><div><b>Dois Amores</b></div><strong>R$ 24,50</strong></li>
+        <li><div><b>Marta Rocha</b></div><strong>R$ 28,50</strong></li>
+        <li><div><b>Matilda</b><span>Bolo de chocolate super macio, recheio de brigadeiro caseiro e cobertura de ganache de chocolate ao leite e meio amargo</span></div><strong>R$ 34,90</strong></li>
+      </ul></section>
+      <section class="grupo"><h3>Tortas (por fatia)</h3><ul>
+        <li><div><b>Frutas vermelhas</b></div><strong>R$ 19,90</strong></li>
+        <li><div><b>Limão</b></div><strong>R$ 19,90</strong></li>
+        <li><div><b>Queijo</b></div><strong>R$ 18,90</strong></li>
+        <li><div><b>Torta alemã</b></div><strong>R$ 18,90</strong></li>
+        <li><div><b>Banoffee</b></div><strong>R$ 18,90</strong></li>
+      </ul></section>
+      <section class="grupo"><h3>Bolos secos (por fatia)</h3><ul>
+        <li><div><b>Prestígio</b></div><strong>R$ 16,90</strong></li>
+        <li><div><b>Cenoura</b></div><strong>R$ 16,90</strong></li>
+        <li><div><b>Toalha felpuda</b></div><strong>R$ 16,90</strong></li>
+        <li><div><b>Chocolate granulado</b></div><strong>R$ 16,90</strong></li>
+        <li><div><b>Amendoim</b></div><strong>R$ 16,90</strong></li>
+      </ul></section>
+      <section class="grupo"><h3>Doces do balcão (por unidade)</h3><ul>
+        <li><div><b>Enroladinho</b></div><strong>R$ 1,75</strong></li>
+        <li><div><b>Orelha de gato</b></div><strong>R$ 1,50</strong></li>
+        <li><div><b>Donuts</b></div><strong>R$ 6,00</strong></li>
+        <li><div><b>Macaron</b></div><strong>R$ 10,00</strong></li>
+        <li><div><b>Sonho</b></div><strong>R$ 6,00</strong></li>
+        <li><div><b>Bananinha</b></div><strong>R$ 4,50</strong></li>
+        <li><div><b>Massinha</b></div><strong>R$ 3,50</strong></li>
+        <li><div><b>Carolina</b></div><strong>R$ 6,00</strong></li>
+        <li><div><b>Carolina de pistache</b></div><strong>R$ 8,00</strong></li>
+        <li><div><b>Pudim de leite mini</b></div><strong>R$ 8,99</strong></li>
+        <li><div><b>Cupcake</b></div><strong>R$ 13,00</strong></li>
+        <li><div><b>Torteletti</b></div><strong>R$ 15,00</strong></li>
+        <li><div><b>Quindim</b></div><strong>R$ 12,00</strong></li>
+      </ul></section>
+      <section class="grupo"><h3>Sobremesas</h3><ul>
+        <li><div><b>Mousse 150g</b><span>Maracujá, limão ou morango</span></div><strong>R$ 10,99</strong></li>
+        <li><div><b>Salada de frutas</b></div><strong>R$ 22,00</strong></li>
+        <li><div><b>Pastel de Belém</b></div><strong>R$ 12,00</strong></li>
+        <li><div><b>Taça de sorvete</b></div><strong>R$ 34,99</strong></li>
+        <li><div><b>Taça de açaí</b></div><strong>R$ 34,99</strong></li>
+        <li><div><b>Petit gateau</b></div><strong>R$ 34,99</strong></li>
+        <li><div><b>Brownie com sorvete</b></div><strong>R$ 34,99</strong></li>
+      </ul></section>
+      </div>
+    </div>
+    <div class="painel" role="tabpanel" id="p3" aria-labelledby="a3" tabindex="0" hidden>
+      <p class="aviso">Tempo de espera: 10 a 60 min.</p>
+      <div class="grupos">
+      <section class="grupo"><h3>Salgados do balcão</h3><ul>
+        <li><div><b>Panhoca</b><span>Pão de batata recheado com frango e catupiry</span></div><strong>R$ 16,00</strong></li>
+        <li><div><b>Espetinho de frango</b></div><strong>R$ 15,00</strong></li>
+        <li><div><b>Coxinha média tradicional</b></div><strong>R$ 8,00</strong></li>
+        <li><div><b>Coxinha grande tradicional</b></div><strong>R$ 12,00</strong></li>
+        <li><div><b>Coxinha Lupã de carne de panela</b><span>Com requeijão</span></div><strong>R$ 15,00</strong></li>
+        <li><div><b>Coxinha Lupã de frango</b><span>Com requeijão</span></div><strong>R$ 15,00</strong></li>
+        <li><div><b>Coxinha Lupã de camarão</b><span>Com queijo e requeijão</span></div><strong>R$ 22,00</strong></li>
+        <li><div><b>Mini pizza</b></div><strong>R$ 12,00</strong></li>
+        <li><div><b>Bolinho de carne</b></div><strong>R$ 12,00</strong></li>
+        <li><div><b>Quibe grande</b></div><strong>R$ 12,00</strong></li>
+        <li><div><b>Dogão</b></div><strong>R$ 12,00</strong></li>
+        <li><div><b>Pão de queijo</b></div><strong>R$ 6,00</strong></li>
+        <li><div><b>Pão de queijo recheado</b><span>Nutella, requeijão ou doce de leite</span></div><strong>R$ 10,00</strong></li>
+        <li><div><b>Bauru assado</b><span>Linguiça Blumenau, frango, calabresa, pizza ou bacon</span></div><strong>R$ 15,00</strong></li>
+      </ul></section>
+      <section class="grupo"><h3>Pastéis</h3><ul>
+        <li><div><b>Pastel frito na hora 20cm</b><span>Carne, carne com ovo, frango, frango com requeijão, pizza ou queijo</span></div><strong>R$ 24,00</strong></li>
+        <li><div><b>Pastel de camarão 20cm</b></div><strong>R$ 34,99</strong></li>
+        <li><div><b>Pastel médio</b><span>Queijo, pizza ou carne com ovo</span></div><strong>R$ 15,00</strong></li>
+        <li><div><b>Pastel médio de camarão</b></div><strong>R$ 18,00</strong></li>
+      </ul></section>
+      <section class="grupo"><h3>Hamburgão</h3><ul>
+        <li><div><b>Hamburgão tradicional</b></div><strong>R$ 15,00</strong></li>
+        <li><div><b>Hamburgão de costela</b></div><strong>R$ 19,00</strong></li>
+        <li><div><b>Hamburgão de alcatra</b><span>Pão brioche, hambúrguer de alcatra, linguiça Blumenau com catupiry e mussarela</span></div><strong>R$ 19,00</strong></li>
+      </ul></section>
+      </div>
+    </div>
+    <div class="painel" role="tabpanel" id="p4" aria-labelledby="a4" tabindex="0" hidden>
+      <p class="aviso">Tempo de espera: 10 a 60 min.</p>
+      <div class="grupos">
+      <section class="grupo"><h3>Lanches</h3><ul>
+        <li><div><b>Misto frio</b></div><strong>R$ 7,00</strong></li>
+        <li><div><b>Misto quente</b></div><strong>R$ 9,00</strong></li>
+        <li><div><b>Misto duplo</b></div><strong>R$ 12,00</strong></li>
+        <li><div><b>Bauru</b></div><strong>R$ 12,00</strong></li>
+        <li><div><b>Bauru duplo</b></div><strong>R$ 16,00</strong></li>
+        <li><div><b>Queijo quente</b></div><strong>R$ 6,00</strong></li>
+        <li><div><b>Queijo quente duplo</b></div><strong>R$ 9,00</strong></li>
+        <li><div><b>Pão com manteiga frio</b></div><strong>R$ 3,00</strong></li>
+        <li><div><b>Pão com manteiga na chapa</b></div><strong>R$ 4,00</strong></li>
+        <li><div><b>Pão com requeijão na chapa</b></div><strong>R$ 6,00</strong></li>
+        <li><div><b>Pão com bolinho de carne</b></div><strong>R$ 15,00</strong></li>
+        <li><div><b>Pão com bolinho e queijo</b></div><strong>R$ 18,00</strong></li>
+        <li><div><b>Pão com Bolinho Supreme</b><span>Baguete, 2 bolinhos de carne, bacon, alface, maionese defumada e queijo</span></div><strong>R$ 39,99</strong></li>
+        <li><div><b>Pão com linguiça Blumenau</b></div><strong>R$ 15,00</strong></li>
+        <li><div><b>Pão com ovo</b></div><strong>R$ 7,00</strong></li>
+        <li><div><b>Pão com mortadela Ouro</b></div><strong>R$ 12,00</strong></li>
+        <li><div><b>Baguete com mortadela Ouro</b></div><strong>R$ 18,00</strong></li>
+        <li><div><b>Sanduíche natural</b></div><strong>R$ 18,00</strong></li>
+        <li><div><b>Pão da Casa</b><span>Pão, bolinho de carne, queijo, ovo, maionese caseira, tomate e alface</span></div><strong>R$ 24,99</strong></li>
+      </ul></section>
+      <section class="grupo"><h3>Tapiocas e crepiocas</h3><ul>
+        <li><div><b>Queijo com peito de peru</b></div><strong>R$ 28,99</strong></li>
+        <li><div><b>Queijo e tomate</b></div><strong>R$ 28,99</strong></li>
+        <li><div><b>Frango e catupiry</b></div><strong>R$ 28,99</strong></li>
+        <li><div><b>Carne e queijo</b></div><strong>R$ 28,99</strong></li>
+        <li><div><b>Nutella ou chocolate</b><span>Com banana ou morango</span></div><strong>R$ 28,99</strong></li>
+        <li><div><b>Banana especial</b><span>Banana, coco, doce de leite e queijo</span></div><strong>R$ 28,99</strong></li>
+      </ul></section>
+      <section class="grupo"><h3>Omeletes</h3><ul>
+        <li><div><b>Omelete simples</b><span>2 ovos, salsinha e cebolinha</span></div><strong>R$ 15,00</strong></li>
+        <li><div><b>Omelete especial</b><span>3 ovos, salsinha, cebolinha, tomate, presunto e queijo</span></div><strong>R$ 24,99</strong></li>
+      </ul></section>
+      <section class="grupo"><h3>Adicionais</h3><ul>
+        <li><div><b>Queijo</b></div><strong>R$ 4,00</strong></li>
+        <li><div><b>Presunto</b></div><strong>R$ 4,00</strong></li>
+        <li><div><b>Alface</b></div><strong>R$ 4,00</strong></li>
+        <li><div><b>Tomate</b></div><strong>R$ 4,00</strong></li>
+        <li><div><b>Ovo</b></div><strong>R$ 4,00</strong></li>
+      </ul></section>
+      </div>
+    </div>
+    <div class="painel" role="tabpanel" id="p5" aria-labelledby="a5" tabindex="0" hidden>
+      <p class="aviso">Tempo de espera: 20 a 60 min.</p>
+      <div class="grupos">
+      <section class="grupo"><h3>Burguers</h3><ul>
+        <li><div><b>X-Burguer</b><span>Hambúrguer 130g, queijo, presunto, batata frita e maionese defumada</span></div><strong>R$ 22,99</strong></li>
+        <li><div><b>X-Salada</b><span>Hambúrguer 130g, alface, tomate, queijo, presunto, batata frita e maionese defumada</span></div><strong>R$ 29,99</strong></li>
+        <li><div><b>X-Bacon</b><span>Hambúrguer 130g, alface, tomate, bacon, queijo, presunto, batata frita e maionese defumada</span></div><strong>R$ 34,99</strong></li>
+        <li><div><b>X-Frango</b><span>Filé de peito de frango, alface, tomate, queijo, presunto, batata frita e maionese defumada</span></div><strong>R$ 34,99</strong></li>
+        <li><div><b>X-Calabresa</b><span>Hambúrguer 130g, alface, tomate, calabresa, queijo, presunto, batata frita e maionese defumada</span></div><strong>R$ 34,99</strong></li>
+        <li><div><b>X-Egg</b><span>Hambúrguer 130g, alface, tomate, ovo, queijo, presunto, batata frita e maionese defumada</span></div><strong>R$ 34,99</strong></li>
+        <li><div><b>X-Tudo</b><span>Hambúrguer 130g, bacon, calabresa, frango, ovo, alface, tomate, queijo, presunto, batata frita e maionese defumada</span></div><strong>R$ 49,99</strong></li>
+        <li><div><b>Combo Kids</b><span>Burguer, batata smile, queijo, refrigerante 200ml e 1 brigadeiro</span></div><strong>R$ 29,99</strong></li>
+      </ul></section>
+      <section class="grupo"><h3>Burguers gourmet</h3><ul>
+        <li><div><b>Burguer Picanha</b><span>Hambúrguer 180g, alface, tomate, pepino, queijo, cebola roxa, maionese defumada e batata rústica</span></div><strong>R$ 44,99</strong></li>
+        <li><div><b>Burguer Costela</b><span>Hambúrguer 180g, alface, tomate, pepino, queijo, cebola roxa, maionese defumada e batata rústica</span></div><strong>R$ 44,99</strong></li>
+        <li><div><b>Burguer Alcatra</b><span>Hambúrguer 180g, alface, tomate, pepino, queijo, cebola roxa, maionese defumada e batata rústica</span></div><strong>R$ 44,99</strong></li>
+        <li><div><b>Burguer Au Poivre</b><span>Hambúrguer artesanal 180g, pão cervejinha, alface, tomate, queijo prato, presunto, tiras de pimentão caramelizado e batata rústica</span></div><strong>R$ 44,99</strong></li>
+        <li><div><b>Caramel Onion Burguer</b><span>Hambúrguer artesanal 180g, pão australiano, queijo prato, presunto, cebola caramelizada, alface e cenoura com maionese defumada, picles e batata rústica</span></div><strong>R$ 44,99</strong></li>
+      </ul></section>
+      <section class="grupo"><h3>Adicionais</h3><ul>
+        <li><div><b>Queijo</b></div><strong>R$ 4,00</strong></li>
+        <li><div><b>Presunto</b></div><strong>R$ 4,00</strong></li>
+        <li><div><b>Ovo</b></div><strong>R$ 4,00</strong></li>
+        <li><div><b>Alface</b></div><strong>R$ 4,00</strong></li>
+        <li><div><b>Tomate</b></div><strong>R$ 4,00</strong></li>
+        <li><div><b>Hambúrguer G</b></div><strong>R$ 15,00</strong></li>
+        <li><div><b>Frango</b></div><strong>R$ 14,00</strong></li>
+        <li><div><b>Bacon</b></div><strong>R$ 10,00</strong></li>
+        <li><div><b>Maionese caseira</b></div><strong>R$ 4,00</strong></li>
+      </ul></section>
+      </div>
+    </div>
+    <div class="painel" role="tabpanel" id="p6" aria-labelledby="a6" tabindex="0" hidden>
+      <p class="aviso">Tempo de espera: 20 a 60 min. Broto: 4 fatias, 1 sabor, 20cm. Grande: 8 fatias, 2 sabores, 30cm.</p>
+      <div class="grupos">
+      <section class="grupo"><h3>Tradicionais</h3><ul>
+        <li><div><b>Alho e óleo</b><span>Molho de tomate, mussarela, azeite de oliva e alho</span></div><strong><small>Broto</small> R$ 34,99<br><small>Grande</small> R$ 64,99</strong></li>
+        <li><div><b>Brócolis com bacon</b><span>Molho de tomate, mussarela, brócolis e bacon</span></div><strong><small>Broto</small> R$ 34,99<br><small>Grande</small> R$ 64,99</strong></li>
+        <li><div><b>Calabresa</b><span>Molho de tomate, mussarela e calabresa</span></div><strong><small>Broto</small> R$ 34,99<br><small>Grande</small> R$ 64,99</strong></li>
+        <li><div><b>Frango com catupiry</b><span>Molho de tomate, mussarela, frango e catupiry</span></div><strong><small>Broto</small> R$ 34,99<br><small>Grande</small> R$ 64,99</strong></li>
+        <li><div><b>Mussarela</b><span>Molho de tomate e mussarela</span></div><strong><small>Broto</small> R$ 34,99<br><small>Grande</small> R$ 64,99</strong></li>
+        <li><div><b>Marguerita</b><span>Molho de tomate, mussarela, tomate e manjericão</span></div><strong><small>Broto</small> R$ 34,99<br><small>Grande</small> R$ 64,99</strong></li>
+        <li><div><b>Milho</b><span>Molho de tomate, mussarela e milho</span></div><strong><small>Broto</small> R$ 34,99<br><small>Grande</small> R$ 64,99</strong></li>
+        <li><div><b>Portuguesa</b><span>Molho de tomate, mussarela, ovo, cebola, pimentão e azeitona</span></div><strong><small>Broto</small> R$ 34,99<br><small>Grande</small> R$ 64,99</strong></li>
+        <li><div><b>4 queijos</b><span>Molho de tomate, mussarela, parmesão, catupiry e cheddar</span></div><strong><small>Broto</small> R$ 34,99<br><small>Grande</small> R$ 64,99</strong></li>
+      </ul></section>
+      <section class="grupo"><h3>Premium</h3><ul>
+        <li><div><b>La Vitória</b><span>Molho de tomate, mussarela, calabresa, bacon e linguiça Blumenau</span></div><strong><small>Broto</small> R$ 44,99<br><small>Grande</small> R$ 89,99</strong></li>
+        <li><div><b>La Giovana</b><span>Molho de tomate, mussarela, champignon e camarão</span></div><strong><small>Broto</small> R$ 44,99<br><small>Grande</small> R$ 89,99</strong></li>
+        <li><div><b>Costela</b><span>Molho de tomate, mussarela e costela</span></div><strong><small>Broto</small> R$ 44,99<br><small>Grande</small> R$ 89,99</strong></li>
+        <li><div><b>Coração</b><span>Molho de tomate, mussarela e coração</span></div><strong><small>Broto</small> R$ 44,99<br><small>Grande</small> R$ 89,99</strong></li>
+        <li><div><b>Lombinho</b><span>Molho de tomate, mussarela e lombinho</span></div><strong><small>Broto</small> R$ 44,99<br><small>Grande</small> R$ 89,99</strong></li>
+        <li><div><b>Strogonoff de carne</b><span>Molho de tomate, mussarela e strogonoff de carne</span></div><strong><small>Broto</small> R$ 44,99<br><small>Grande</small> R$ 89,99</strong></li>
+        <li><div><b>Strogonoff de frango</b><span>Molho de tomate, mussarela e strogonoff de frango</span></div><strong><small>Broto</small> R$ 44,99<br><small>Grande</small> R$ 89,99</strong></li>
+        <li><div><b>Palmito</b><span>Molho de tomate, mussarela e palmito</span></div><strong><small>Broto</small> R$ 44,99<br><small>Grande</small> R$ 89,99</strong></li>
+        <li><div><b>Tomate seco com rúcula</b><span>Consulte os ingredientes</span></div><strong><small>Broto</small> R$ 44,99<br><small>Grande</small> R$ 89,99</strong></li>
+      </ul></section>
+      <section class="grupo"><h3>Doces tradicionais</h3><ul>
+        <li><div><b>Chocolate branco</b></div><strong><small>Broto</small> R$ 34,99<br><small>Grande</small> R$ 64,99</strong></li>
+        <li><div><b>Chocolate preto</b></div><strong><small>Broto</small> R$ 34,99<br><small>Grande</small> R$ 64,99</strong></li>
+        <li><div><b>Banana nevada</b><span>Banana, canela e chantilly</span></div><strong><small>Broto</small> R$ 34,99<br><small>Grande</small> R$ 64,99</strong></li>
+        <li><div><b>Prestígio</b><span>Chocolate preto ou branco e coco ralado</span></div><strong><small>Broto</small> R$ 34,99<br><small>Grande</small> R$ 64,99</strong></li>
+        <li><div><b>Confete</b><span>Chocolate preto ou branco e confete</span></div><strong><small>Broto</small> R$ 34,99<br><small>Grande</small> R$ 64,99</strong></li>
+        <li><div><b>Bombom</b><span>Chocolate preto ou branco, Sonho de Valsa ou Ouro Branco</span></div><strong><small>Broto</small> R$ 34,99<br><small>Grande</small> R$ 64,99</strong></li>
+      </ul></section>
+      <section class="grupo"><h3>Doces premium</h3><ul>
+        <li><div><b>Sensação</b><span>Chocolate preto ou branco e morango</span></div><strong><small>Broto</small> R$ 44,99<br><small>Grande</small> R$ 89,99</strong></li>
+        <li><div><b>Kit Kat</b><span>Chocolate preto ou branco e Kit Kat</span></div><strong><small>Broto</small> R$ 44,99<br><small>Grande</small> R$ 89,99</strong></li>
+        <li><div><b>Sorvete</b><span>Chocolate preto ou branco e sorvete</span></div><strong><small>Broto</small> R$ 44,99<br><small>Grande</small> R$ 89,99</strong></li>
+        <li><div><b>La Graciosa</b><span>Pudim</span></div><strong><small>Broto</small> R$ 44,99<br><small>Grande</small> R$ 89,99</strong></li>
+      </ul></section>
+      <section class="grupo"><h3>Bordas</h3><ul>
+        <li><div><b>Borda de cheddar</b></div><strong><small>Broto</small> R$ 9,90<br><small>Grande</small> R$ 14,99</strong></li>
+        <li><div><b>Borda de catupiry</b></div><strong><small>Broto</small> R$ 9,90<br><small>Grande</small> R$ 14,99</strong></li>
+        <li><div><b>Borda de chocolate</b></div><strong><small>Broto</small> R$ 9,90<br><small>Grande</small> R$ 14,99</strong></li>
+      </ul></section>
+      </div>
+    </div>
+    <div class="painel" role="tabpanel" id="p7" aria-labelledby="a7" tabindex="0" hidden>
+      <p class="aviso">Tempo de espera: 20 a 60 min.</p>
+      <div class="grupos">
+      <section class="grupo"><h3>Pratos executivos</h3><ul>
+        <li><div><b>Entrecôte ou miolo de alcatra</b><span>Arroz, feijão, salada, batata frita e a carne escolhida</span></div><strong>R$ 49,99</strong></li>
+        <li><div><b>Filé de frango grelhado</b><span>Arroz, salada, batata frita, filé de frango grelhado e feijão</span></div><strong>R$ 34,99</strong></li>
+        <li><div><b>Filé de peixe empanado</b><span>Arroz, salada, filé de peixe e batata frita ou purê de batata</span></div><strong>R$ 42,99</strong></li>
+        <li><div><b>Strogonoff de frango</b><span>Arroz, salada, batata frita, strogonoff de frango e batata palha</span></div><strong>R$ 34,99</strong></li>
+        <li><div><b>Strogonoff de carne</b><span>Arroz, salada, batata frita, strogonoff de carne e batata palha</span></div><strong>R$ 44,99</strong></li>
+        <li><div><b>Strogonoff de palmito</b><span>Arroz, salada, batata frita, strogonoff de palmito e batata palha</span></div><strong>R$ 44,99</strong></li>
+        <li><div><b>Salmão (grelhado ou frito)</b><span>Arroz, salada, salmão e batata frita ou purê de batata</span></div><strong>R$ 59,99</strong></li>
+        <li><div><b>Parmegiana de carne</b><span>Macarrão ou arroz, salada, batata frita, molho e carne bovina</span></div><strong>R$ 49,99</strong></li>
+        <li><div><b>Parmegiana de frango</b><span>Macarrão ou arroz, salada, batata frita, molho e frango</span></div><strong>R$ 49,99</strong></li>
+        <li><div><b>Carne de panela</b><span>Arroz, aipim cozido, feijão, salada, batata frita e carne de panela</span></div><strong>R$ 44,99</strong></li>
+      </ul></section>
+      <section class="grupo"><h3>Executivo kids</h3><ul>
+        <li><div><b>Entrecôte ou miolo de alcatra</b><span>Arroz, feijão, salada, batata smile e a carne escolhida</span></div><strong>R$ 36,99</strong></li>
+        <li><div><b>Filé de frango grelhado</b><span>Arroz, salada, batata smile, filé de frango grelhado e feijão</span></div><strong>R$ 26,99</strong></li>
+      </ul></section>
+      <section class="grupo"><h3>Carnes na tábua</h3><ul>
+        <li><div><b>Entrecôte na tábua</b><span>Serve 4 pessoas. 4 filés de entrecôte, arroz, feijão, salada, purê, aipim, fritas, vinagrete e 4 pães de alho</span></div><strong>R$ 229,99</strong></li>
+        <li><div><b>Picanha na tábua</b><span>Serve 4 pessoas. 1 peça de picanha, arroz, feijão, salada, aipim, fritas, vinagrete e 4 pães de alho</span></div><strong>R$ 299,99</strong></li>
+        <li><div><b>Chuleta na tábua</b><span>Serve 3 pessoas. 3 bifes, arroz, feijão, salada, aipim, fritas, vinagrete e 3 pães de alho</span></div><strong>R$ 189,99</strong></li>
+      </ul></section>
+      </div>
+    </div>
+    <div class="painel" role="tabpanel" id="p8" aria-labelledby="a8" tabindex="0" hidden>
+      <p class="aviso">Tempo de espera: 20 a 60 min.</p>
+      <div class="grupos">
+      <section class="grupo"><h3>Pratos da casa</h3><ul>
+        <li><div><b>Prato do Chef</b><span>Arroz com alho frito, farofa de ovo, batata rústica, vinagrete, pão de alho da casa e 2 medalhões de filé mignon selados na manteiga com ervas e cobertos por lâminas de alho</span></div><strong>R$ 69,99</strong></li>
+        <li><div><b>Soberano</b><span>Arroz, filé mignon, aligot e molho demi-glace</span></div><strong>R$ 59,99</strong></li>
+        <li><div><b>Vila dos Pescadores</b><span>Pirão, arroz, filé de peixe, salada e lula frita</span></div><strong>R$ 44,99</strong></li>
+        <li><div><b>Brasileirinho</b><span>Arroz, feijão, picadinho de carne, salada, farofa, batata frita, ovo frito e couve</span></div><strong>R$ 49,99</strong></li>
+        <li><div><b>Quex? Pega!</b><span>Arroz com brócolis, purê de batata, filé de peixe ao molho de camarão, salada e batata chips</span></div><strong>R$ 59,99</strong></li>
+        <li><div><b>Salada Caesar</b><span>Alface americana, tomate, cubos de frango, croutons e parmesão ralado</span></div><strong>R$ 32,99</strong></li>
+      </ul></section>
+      <section class="grupo"><h3>Risotos</h3><ul>
+        <li><div><b>Risoto de alho-poró</b><span>Arroz arbóreo, alho-poró, manteiga, vinho branco seco e queijo parmesão, finalizado com crispy de alho-poró</span></div><strong>R$ 49,99</strong></li>
+        <li><div><b>Risoto caprese</b><span>Arroz arbóreo, tomate seco, manteiga, vinho branco seco, mussarela de búfala e queijo parmesão</span></div><strong>R$ 49,99</strong></li>
+        <li><div><b>Risoto de camarão</b><span>Arroz arbóreo, camarão e queijo parmesão</span></div><strong>R$ 59,99</strong></li>
+        <li><div><b>Risoto de salmão defumado</b><span>Arroz arbóreo, salmão defumado e queijo parmesão</span></div><strong>R$ 59,99</strong></li>
+      </ul></section>
+      </div>
+    </div>
+    <div class="painel" role="tabpanel" id="p9" aria-labelledby="a9" tabindex="0" hidden>
+      <p class="aviso">Tempo de espera: 20 a 60 min.</p>
+      <div class="grupos">
+      <section class="grupo"><h3>Frutos do mar</h3><ul>
+        <li><div><b>Salmão grelhado na tábua</b><span>Serve 4 pessoas. Arroz, salada, batata frita, molho de alcaparras, 4 pães de alho e 4 filés de salmão</span></div><strong>R$ 229,99</strong></li>
+        <li><div><b>Camarão soltinho</b><span>Porção de 400g</span></div><strong>R$ 69,99</strong></li>
+        <li><div><b>Iscas de peixe</b><span>Porção de 400g</span></div><strong>R$ 55,99</strong></li>
+      </ul></section>
+      <section class="grupo"><h3>Massas e caldos</h3><ul>
+        <li><div><b>Massa com molho de camarão</b></div><strong>R$ 64,99</strong></li>
+        <li><div><b>Massa com molho bolonhesa</b></div><strong>R$ 49,99</strong></li>
+        <li><div><b>Massa com molho branco e bacon</b></div><strong>R$ 59,99</strong></li>
+        <li><div><b>Caldos de sopas</b><span>Cumbuca com 500ml de caldo, torradas e queijo parmesão. Consulte os sabores do dia</span></div><strong>R$ 29,99</strong></li>
+      </ul></section>
+      <section class="grupo"><h3>Porções</h3><ul>
+        <li><div><b>Mini pastel</b><span>15 unidades: carne, frango, pizza ou palmito</span></div><strong>R$ 39,99</strong></li>
+        <li><div><b>Mini pastel de camarão</b><span>15 unidades</span></div><strong>R$ 49,99</strong></li>
+        <li><div><b>Batata frita 500g</b></div><strong>R$ 34,99</strong></li>
+        <li><div><b>Calabresa com fritas 1kg</b><span>600g de batata e 400g de calabresa</span></div><strong>R$ 59,99</strong></li>
+        <li><div><b>Calabresa 500g</b></div><strong>R$ 39,99</strong></li>
+        <li><div><b>Frango à passarinho 1kg</b></div><strong>R$ 44,99</strong></li>
+        <li><div><b>Coração 700g</b></div><strong>R$ 64,99</strong></li>
+        <li><div><b>Medalhão de aipim com bacon 500g</b></div><strong>R$ 39,99</strong></li>
+      </ul></section>
+      <section class="grupo"><h3>Bolinhos de aipim</h3><ul>
+        <li><div><b>Bacalhau 600g</b></div><strong>R$ 59,99</strong></li>
+        <li><div><b>Camarão 600g</b></div><strong>R$ 59,99</strong></li>
+        <li><div><b>Carne seca 600g</b></div><strong>R$ 59,99</strong></li>
+        <li><div><b>Costela 600g</b></div><strong>R$ 59,99</strong></li>
+        <li><div><b>Linguiça picante 600g</b></div><strong>R$ 59,99</strong></li>
+      </ul></section>
+      <section class="grupo"><h3>Jantinha</h3><ul>
+        <li><div><b>Coração de frango ou carne bovina</b><span>Com arroz, feijão tropeiro e vinagrete</span></div><strong>R$ 39,99</strong></li>
+        <li><div><b>Frango ou linguicinha</b><span>Com arroz, feijão tropeiro e vinagrete</span></div><strong>R$ 34,99</strong></li>
+      </ul></section>
+      <section class="grupo"><h3>Adicionais</h3><ul>
+        <li><div><b>Batata frita</b></div><strong>R$ 10,00</strong></li>
+        <li><div><b>Arroz</b></div><strong>R$ 10,00</strong></li>
+        <li><div><b>Feijão</b></div><strong>R$ 10,00</strong></li>
+        <li><div><b>Purê de batata</b></div><strong>R$ 10,00</strong></li>
+        <li><div><b>Macarrão</b></div><strong>R$ 12,00</strong></li>
+        <li><div><b>Empanado</b></div><strong>R$ 7,50</strong></li>
+        <li><div><b>Salada</b></div><strong>R$ 10,00</strong></li>
+        <li><div><b>Alcaparras</b></div><strong>R$ 9,00</strong></li>
+        <li><div><b>Calabresa</b></div><strong>R$ 9,99</strong></li>
+        <li><div><b>Frango</b></div><strong>R$ 14,00</strong></li>
+        <li><div><b>Parmegiana</b></div><strong>R$ 29,99</strong></li>
+        <li><div><b>Peixe</b></div><strong>R$ 24,99</strong></li>
+        <li><div><b>Entrecôte</b></div><strong>R$ 29,99</strong></li>
+        <li><div><b>Miolo de alcatra</b></div><strong>R$ 29,99</strong></li>
+        <li><div><b>Polenta</b></div><strong>R$ 8,00</strong></li>
+        <li><div><b>Pão de alho</b></div><strong>R$ 7,99</strong></li>
+      </ul></section>
+      </div>
+    </div>
+    <div class="painel" role="tabpanel" id="p10" aria-labelledby="a10" tabindex="0" hidden>
+      <p class="aviso">Tempo de espera: 5 a 40 min. Bebidas alcoólicas: venda proibida para menores de 18 anos.</p>
+      <div class="grupos">
+      <section class="grupo"><h3>Especiais gelados</h3><ul>
+        <li><div><b>Cappuccino gelado, taça 240ml</b></div><strong>R$ 18,00</strong></li>
+        <li><div><b>Chocolate gelado, taça 240ml</b></div><strong>R$ 18,00</strong></li>
+        <li><div><b>Nescau gelado, taça 240ml</b></div><strong>R$ 9,00</strong></li>
+        <li><div><b>Frapê gelado, taça 240ml</b></div><strong>R$ 22,99</strong></li>
+        <li><div><b>Soda italiana, taça</b><span>Melancia, tangerina, maçã verde, morango ou limão siciliano</span></div><strong>R$ 18,00</strong></li>
+      </ul></section>
+      <section class="grupo"><h3>Sucos e vitaminas</h3><ul>
+        <li><div><b>Sucos de polpa</b><span>Acerola, manga, uva, maracujá, abacaxi ou abacaxi com hortelã</span></div><strong>R$ 12,00</strong></li>
+        <li><div><b>Sucos naturais</b><span>Laranja, limão ou morango</span></div><strong>R$ 14,99</strong></li>
+        <li><div><b>Sucos especiais</b><span>Detox, açaí com laranja, açaí com morango, laranja com mamão, laranja com acerola, laranja com manga, morango com laranja, acerola com laranja ou laranja com limão</span></div><strong>R$ 18,00</strong></li>
+        <li><div><b>Vitaminas</b><span>Banana, banana com mamão, banana com morango ou mamão</span></div><strong>R$ 16,00</strong></li>
+        <li><div><b>Jarra de suco de polpa 1,5L</b><span>Acerola, manga, uva, maracujá, abacaxi ou abacaxi com hortelã</span></div><strong>R$ 37,99</strong></li>
+        <li><div><b>Jarra de suco natural 1,5L</b><span>Laranja, limão ou morango</span></div><strong>R$ 42,99</strong></li>
+      </ul></section>
+      <section class="grupo"><h3>Drinks</h3><ul>
+        <li><div><b>Taça de vinho tinto</b><span>Seco ou suave</span></div><strong>R$ 29,99</strong></li>
+        <li><div><b>Caipirinha de vinho</b></div><strong>R$ 34,99</strong></li>
+        <li><div><b>Caipirinha de limão</b></div><strong>R$ 34,99</strong></li>
+        <li><div><b>Gin tônica</b></div><strong>R$ 26,99</strong></li>
+        <li><div><b>Drink de frutas</b></div><strong>R$ 26,99</strong></li>
+        <li><div><b>Pink lemonade</b></div><strong>R$ 29,99</strong></li>
+      </ul></section>
+      <section class="grupo"><h3>Adicionais</h3><ul>
+        <li><div><b>Leite condensado</b></div><strong>R$ 6,00</strong></li>
+        <li><div><b>Leite</b></div><strong>R$ 6,00</strong></li>
+        <li><div><b>Gelo de laranja</b></div><strong>R$ 6,00</strong></li>
+      </ul></section>
+      </div>
+    </div>
+    <div class="painel" role="tabpanel" id="p11" aria-labelledby="a11" tabindex="0" hidden>
+      <p class="aviso">Tempo de espera: 5 a 40 min. Bebidas alcoólicas: venda proibida para menores de 18 anos.</p>
+      <div class="grupos">
+      <section class="grupo"><h3>Refrigerantes e águas</h3><ul>
+        <li><div><b>Refrigerante lata 350ml</b></div><strong>R$ 8,00</strong></li>
+        <li><div><b>Refrigerante 600ml</b></div><strong>R$ 10,00</strong></li>
+        <li><div><b>Refrigerante 2L</b></div><strong>R$ 18,00</strong></li>
+        <li><div><b>Coca-Cola KS</b></div><strong>R$ 7,00</strong></li>
+        <li><div><b>Água sem gás</b></div><strong>R$ 5,00</strong></li>
+        <li><div><b>Água com gás</b></div><strong>R$ 5,00</strong></li>
+        <li><div><b>Água lata</b></div><strong>R$ 6,00</strong></li>
+      </ul></section>
+      <section class="grupo"><h3>Cervejas lata</h3><ul>
+        <li><div><b>Original</b></div><strong>R$ 8,00</strong></li>
+        <li><div><b>Brahma</b></div><strong>R$ 8,00</strong></li>
+        <li><div><b>Antarctica</b></div><strong>R$ 8,00</strong></li>
+        <li><div><b>Skol</b></div><strong>R$ 8,00</strong></li>
+        <li><div><b>Heineken</b></div><strong>R$ 10,00</strong></li>
+        <li><div><b>Heineken Zero</b></div><strong>R$ 10,00</strong></li>
+        <li><div><b>Amstel</b></div><strong>R$ 8,00</strong></li>
+        <li><div><b>Budweiser</b></div><strong>R$ 10,00</strong></li>
+        <li><div><b>Brahma Duplo Malte</b></div><strong>R$ 10,00</strong></li>
+        <li><div><b>Brahma Malzebier</b></div><strong>R$ 8,00</strong></li>
+        <li><div><b>Brahma Zero</b></div><strong>R$ 8,00</strong></li>
+      </ul></section>
+      <section class="grupo"><h3>Cervejas long neck</h3><ul>
+        <li><div><b>Budweiser</b></div><strong>R$ 15,00</strong></li>
+        <li><div><b>Sol</b></div><strong>R$ 15,00</strong></li>
+        <li><div><b>Corona</b></div><strong>R$ 15,00</strong></li>
+        <li><div><b>Heineken</b></div><strong>R$ 15,00</strong></li>
+      </ul></section>
+      <section class="grupo"><h3>Cervejas 600ml</h3><ul>
+        <li><div><b>Heineken</b></div><strong>R$ 22,00</strong></li>
+        <li><div><b>Original</b></div><strong>R$ 20,00</strong></li>
+        <li><div><b>Amstel</b></div><strong>R$ 20,00</strong></li>
+      </ul></section>
+      </div>
+    </div>
+    <p class="taxa">Taxa de serviço de 10%, opcional. Preços em reais. Confirme os valores com a padaria.</p>
+    <div class="acoes"><a class="btn ouro" href="https://wa.me/5547992408679?text=Oi!%20Vim%20pelo%20site%20e%20tenho%20uma%20d%C3%BAvida%20sobre%20o%20card%C3%A1pio." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#zap"/></svg>Tirar uma dúvida no WhatsApp</a></div>
   </div>
 </section>
 
